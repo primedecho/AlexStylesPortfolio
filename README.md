@@ -47,12 +47,12 @@ Add interactivity and finishing details:
 
 ## Current status
 
-The repository currently contains only the project scaffold: a valid HTML document, connected stylesheet and script files, and the planned folder structure. Portfolio design and functionality are not implemented yet.
+Activity 1 is complete. The site now includes the foundational desktop portfolio: header and navigation, hero, About Me, six projects with detail links, contact form, footer, local imagery and the supporting visual system. Responsive refinements and later interaction work remain for Activities 2 and 3.
 
 ## Technologies
 
 - HTML5
-- CSS3
+- CSS3, including custom properties, Flexbox, Grid, transitions and animations
 - Vanilla JavaScript
 
 ## Project structure
@@ -65,13 +65,15 @@ AlexStylesPortfolio/
 ├── js/
 │   └── main.js
 ├── assets/
+│   ├── fonts/
 │   └── images/
 ├── docs/
+│   └── activity-1.md
 ├── README.md
 └── .gitignore
 ```
 
-All CSS, JavaScript and image references use relative paths so the site can be served from a GitHub Pages repository subdirectory, for example `https://primedecho.github.io/AlexStylesPortfolio/`.
+All CSS, JavaScript, font and image references use relative paths so the site can be served from a GitHub Pages repository subdirectory, for example `https://primedecho.github.io/AlexStylesPortfolio/`.
 
 ## Run locally
 
@@ -84,3 +86,7 @@ python -m http.server 8080
 Then open [http://127.0.0.1:8080/](http://127.0.0.1:8080/) in a browser.
 
 You can also open `index.html` directly. A local server is recommended because it matches normal hosting more closely.
+
+## Documentation
+
+- [docs/activity-1.md](docs/activity-1.md) records the Activity 1 structure, typography, colour, layout, motion and optimisation decisions.

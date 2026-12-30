@@ -3,17 +3,309 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alex Styles | Graphic Designer Portfolio</title>
+  <meta name="description" content="Alex Styles is an independent graphic designer in Chicago working in identity, editorial design and print systems.">
+  <title>Alex Styles | Graphic Designer</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header>
-    <h1>Alex Styles</h1>
-    <p>Graphic designer portfolio</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">AS</span>
+        <span class="brand-text">
+          <span class="brand-name">Alex Styles</span>
+          <span class="brand-role">Graphic designer</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
-  <main>
-    <p>Project scaffold is in place. Portfolio layout, styling and interactivity will be added in later development activities.</p>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="shell">
+        <div class="hero-copy">
+          <p class="eyebrow">Independent studio · Chicago</p>
+          <h1 id="hero-title">
+            <span>Graphic design</span>
+            <span>with a printmaker’s eye.</span>
+          </h1>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-support">
+            <p class="lede">Alex Styles builds identity, editorial and print systems for cultural organisations and independent businesses that still care how a page feels in the hand.</p>
+            <a class="button" href="#portfolio">View Portfolio</a>
+          </div>
+          <figure class="hero-figure">
+            <img src="assets/images/hero-studio.jpg" alt="Studio board showing the Alex Styles monogram, print disciplines and a notes card." width="1400" height="1050">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="shell about-grid">
+        <div class="section-intro">
+          <p class="eyebrow">About Me</p>
+          <h2 id="about-title">
+            <span>Work that needs</span>
+            <span>a lasting voice.</span>
+          </h2>
+        </div>
+        <div class="about-copy">
+          <p>Alex Styles is an independent graphic designer based in Chicago. Since 2018 the studio has worked with bookshops, publishers, galleries and small producers who want their printed matter to feel considered rather than seasonal.</p>
+          <p>The practice sits between identity and editorial design. A wordmark is treated as part of a wider system: paper stock, hierarchy, signage and the way a reader moves through a sequence of pages.</p>
+        </div>
+        <div class="about-panels">
+          <section aria-labelledby="expertise-title">
+            <h3 id="expertise-title">Creative expertise</h3>
+            <ul class="plain-list">
+              <li>Identity systems for independent cultural organisations</li>
+              <li>Editorial design for journals, reports and exhibition books</li>
+              <li>Packaging and print production with a limited material palette</li>
+              <li>Art direction for campaigns that live first on paper</li>
+            </ul>
+          </section>
+          <section aria-labelledby="skills-title">
+            <h3 id="skills-title">Professional skills</h3>
+            <ul class="skill-list">
+              <li>Typography</li>
+              <li>Identity design</li>
+              <li>Editorial layout</li>
+              <li>Packaging</li>
+              <li>Print production</li>
+              <li>Art direction</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="shell">
+        <div class="section-intro section-intro-wide">
+          <p class="eyebrow">Portfolio</p>
+          <h2 id="portfolio-title">
+            <span>Selected projects</span>
+            <span>in identity, print and place.</span>
+          </h2>
+          <p>Six recent commissions. Each thumbnail opens a short project note with the brief, role and outcome.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project">
+            <a class="project-thumb" href="#project-marlow">
+              <img src="assets/images/project-marlow.jpg" alt="Marlow and Co. identity suite with wordmark, stationery header and founding date." width="1200" height="900">
+            </a>
+            <p class="category">Identity</p>
+            <h3><a href="#project-marlow">Marlow &amp; Co.</a></h3>
+            <p>A quieter identity for a neighbourhood bookshop, built around a literary wordmark and a forest-green print language.</p>
+            <a class="text-link" href="#project-marlow">Project details</a>
+          </article>
+
+          <article class="project">
+            <a class="project-thumb" href="#project-fieldnote">
+              <img src="assets/images/project-fieldnote.jpg" alt="Three Fieldnote Coffee bags labelled Ethiopia, Colombia and Kenya." width="1200" height="900">
+            </a>
+            <p class="category">Packaging</p>
+            <h3><a href="#project-fieldnote">Fieldnote Coffee</a></h3>
+            <p>A three-origin coffee range with a shared structure and distinct colour fields for each harvest.</p>
+            <a class="text-link" href="#project-fieldnote">Project details</a>
+          </article>
+
+          <article class="project">
+            <a class="project-thumb" href="#project-quiet-review">
+              <img src="assets/images/project-quiet-review.jpg" alt="Cover of The Quiet Review, issue 18, with a rust spine and spare serif title." width="1200" height="900">
+            </a>
+            <p class="category">Editorial</p>
+            <h3><a href="#project-quiet-review">The Quiet Review</a></h3>
+            <p>Cover and interior system for a literary journal that wanted more air, stronger type and a single accent colour.</p>
+            <a class="text-link" href="#project-quiet-review">Project details</a>
+          </article>
+
+          <article class="project">
+            <a class="project-thumb" href="#project-night-market">
+              <img src="assets/images/project-night-market.jpg" alt="Vermillion Night Market poster with large display type and a June date." width="1200" height="900">
+            </a>
+            <p class="category">Poster</p>
+            <h3><a href="#project-night-market">Night Market</a></h3>
+            <p>A poster series for a three-night food, print and music market, designed to read from across a street.</p>
+            <a class="text-link" href="#project-night-market">Project details</a>
+          </article>
+
+          <article class="project">
+            <a class="project-thumb" href="#project-atelier-14">
+              <img src="assets/images/project-atelier-14.jpg" alt="Atelier 14 gallery map listing reception, galleries and reading room by floor." width="1200" height="900">
+            </a>
+            <p class="category">Environmental</p>
+            <h3><a href="#project-atelier-14">Atelier 14</a></h3>
+            <p>Wayfinding and invitation design for a small gallery, using numbered rooms and a restrained black-on-stone palette.</p>
+            <a class="text-link" href="#project-atelier-14">Project details</a>
+          </article>
+
+          <article class="project">
+            <a class="project-thumb" href="#project-riverlight">
+              <img src="assets/images/project-riverlight.jpg" alt="Riverlight Conservancy annual report cover with the line Keep the water public." width="1200" height="900">
+            </a>
+            <p class="category">Campaign</p>
+            <h3><a href="#project-riverlight">Riverlight Conservancy</a></h3>
+            <p>Annual report and membership campaign for a river charity, pairing documentary colour with a direct public appeal.</p>
+            <a class="text-link" href="#project-riverlight">Project details</a>
+          </article>
+        </div>
+
+        <div class="project-notes">
+          <article class="project-note" id="project-marlow">
+            <img src="assets/images/project-marlow.jpg" alt="" width="1200" height="900">
+            <div>
+              <p class="category">Identity · 2025</p>
+              <h3>Marlow &amp; Co.</h3>
+              <p>Marlow &amp; Co. needed an identity that felt like the shop itself: quiet, literate and built to last. The work covers the wordmark, stationery, wrapping paper and a simple bag stamp.</p>
+              <dl class="meta-list">
+                <div><dt>Client</dt><dd>Marlow &amp; Co., Chicago</dd></div>
+                <div><dt>Role</dt><dd>Identity, stationery, print production</dd></div>
+                <div><dt>Outcome</dt><dd>A forest-green and cream system now used across the shop floor and online orders.</dd></div>
+              </dl>
+              <a class="text-link" href="#portfolio">Back to portfolio</a>
+            </div>
+          </article>
+
+          <article class="project-note" id="project-fieldnote">
+            <img src="assets/images/project-fieldnote.jpg" alt="" width="1200" height="900">
+            <div>
+              <p class="category">Packaging · 2025</p>
+              <h3>Fieldnote Coffee</h3>
+              <p>Fieldnote wanted each origin to be recognisable on a crowded shelf without losing the family resemblance. The bags share one grid, one mark and three disciplined colour fields.</p>
+              <dl class="meta-list">
+                <div><dt>Client</dt><dd>Fieldnote Coffee</dd></div>
+                <div><dt>Role</dt><dd>Packaging system, label typography</dd></div>
+                <div><dt>Outcome</dt><dd>A retail range that can add a fourth origin without redesigning the structure.</dd></div>
+              </dl>
+              <a class="text-link" href="#portfolio">Back to portfolio</a>
+            </div>
+          </article>
+
+          <article class="project-note" id="project-quiet-review">
+            <img src="assets/images/project-quiet-review.jpg" alt="" width="1200" height="900">
+            <div>
+              <p class="category">Editorial · 2024</p>
+              <h3>The Quiet Review</h3>
+              <p>The journal asked for a redesign that slowed the reader down. The new cover uses a rust spine, a large serif title and very little else. Interiors follow the same measure and margin logic.</p>
+              <dl class="meta-list">
+                <div><dt>Client</dt><dd>The Quiet Review</dd></div>
+                <div><dt>Role</dt><dd>Editorial design, cover system</dd></div>
+                <div><dt>Outcome</dt><dd>Issue 18 established a template the editors can reuse without losing the journal’s voice.</dd></div>
+              </dl>
+              <a class="text-link" href="#portfolio">Back to portfolio</a>
+            </div>
+          </article>
+
+          <article class="project-note" id="project-night-market">
+            <img src="assets/images/project-night-market.jpg" alt="" width="1200" height="900">
+            <div>
+              <p class="category">Poster · 2024</p>
+              <h3>Night Market</h3>
+              <p>The market needed posters that could survive wheat-paste walls and still feel authored. Display type, a vermillion field and a short programme line do the work at a distance.</p>
+              <dl class="meta-list">
+                <div><dt>Client</dt><dd>Union Yard Night Market</dd></div>
+                <div><dt>Role</dt><dd>Poster series, campaign typography</dd></div>
+                <div><dt>Outcome</dt><dd>A three-poster set used across the yard, shop windows and the printed programme.</dd></div>
+              </dl>
+              <a class="text-link" href="#portfolio">Back to portfolio</a>
+            </div>
+          </article>
+
+          <article class="project-note" id="project-atelier-14">
+            <img src="assets/images/project-atelier-14.jpg" alt="" width="1200" height="900">
+            <div>
+              <p class="category">Environmental · 2024</p>
+              <h3>Atelier 14</h3>
+              <p>Atelier 14 is a two-floor gallery with little existing signage. The wayfinding uses room numbers, a single type family and pale stone grounds so the work on the walls stays louder than the signs.</p>
+              <dl class="meta-list">
+                <div><dt>Client</dt><dd>Atelier 14</dd></div>
+                <div><dt>Role</dt><dd>Wayfinding, invitations, gallery map</dd></div>
+                <div><dt>Outcome</dt><dd>Visitors can move from reception to the print room without asking at the desk.</dd></div>
+              </dl>
+              <a class="text-link" href="#portfolio">Back to portfolio</a>
+            </div>
+          </article>
+
+          <article class="project-note" id="project-riverlight">
+            <img src="assets/images/project-riverlight.jpg" alt="" width="1200" height="900">
+            <div>
+              <p class="category">Campaign · 2025</p>
+              <h3>Riverlight Conservancy</h3>
+              <p>The conservancy needed an annual report that could also recruit members. The cover line is public and direct; the interior pairs field photography with short restoration notes.</p>
+              <dl class="meta-list">
+                <div><dt>Client</dt><dd>Riverlight Conservancy</dd></div>
+                <div><dt>Role</dt><dd>Campaign identity, report design</dd></div>
+                <div><dt>Outcome</dt><dd>A membership pack that carries the same river-blue and moss language as the report.</dd></div>
+              </dl>
+              <a class="text-link" href="#portfolio">Back to portfolio</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-grid">
+        <div class="section-intro">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">
+            <span>Start a project or ask</span>
+            <span>for a conversation.</span>
+          </h2>
+          <p>Alex is available for identity, editorial and print commissions. Share a short brief and a preferred timeline.</p>
+          <p class="contact-aside">Studio hours, Tuesday to Friday.<br>Chicago, Illinois.</p>
+        </div>
+
+        <form class="contact-form" action="#contact" method="post">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+          <button class="button" type="submit">Submit</button>
+          <p class="form-note">This form is a front-end demonstration. Messages are not sent from this site.</p>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© 2026 Alex Styles. Independent graphic designer.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
   <script src="js/main.js"></script>
 </body>
 </html>
