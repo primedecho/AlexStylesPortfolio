@@ -47,7 +47,7 @@ Add interactivity and finishing details:
 
 ## Current status
 
-Activity 2 is complete. The site keeps the Activity 1 visual identity and now adapts the layout for mobile, tablet and desktop screens, including a mobile menu, responsive portfolio grid and a stacked contact form. Later interaction work remains for Activity 3.
+Activity 3 is complete. The site keeps the Activity 1 identity and Activity 2 responsive layouts, and now includes project dialogs, navigation tooltips, contact-form validation, refined hover and focus states, and the accessibility checks for those interactions.
 
 ## Technologies
 
@@ -70,6 +70,7 @@ AlexStylesPortfolio/
 ├── docs/
 │   ├── activity-1.md
 │   ├── activity-2.md
+│   ├── activity-3.md
 │   └── screenshots/
 ├── README.md
 └── .gitignore
@@ -93,3 +94,4 @@ You can also open `index.html` directly. A local server is recommended because i
 
 - [docs/activity-1.md](docs/activity-1.md) records the Activity 1 structure, typography, colour, layout, motion and optimisation decisions.
 - [docs/activity-2.md](docs/activity-2.md) records the Activity 2 media queries, responsive layout changes and viewport test results.
+- [docs/activity-3.md](docs/activity-3.md) records the Activity 3 hover effects, project dialogs, tooltips, form validation, visual refinements, accessibility work and test results.

@@ -48,7 +48,7 @@
 
 :root {
   --ink: #1b1914;
-  --ink-soft: #4d473d;
+  --ink-soft: #433e35;
   --paper: #f4efe6;
   --paper-deep: #e8e0d2;
   --cream: #faf6ef;
@@ -148,7 +148,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -191,7 +191,9 @@ textarea {
 .project p,
 .project-note p,
 .contact-aside,
-.form-note {
+.form-note,
+.form-banner,
+.dialog-copy p {
   color: var(--ink-soft);
 }
 
@@ -216,7 +218,7 @@ textarea {
 .text-link,
 .project h3 a,
 .brand {
-  transition: color var(--ease), background-color var(--ease), border-color var(--ease), transform var(--ease);
+  transition: color var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease);
 }
 
 .button {
@@ -232,9 +234,15 @@ textarea {
   letter-spacing: 0.02em;
 }
 
-.button:hover {
+.button:hover,
+.button:focus-visible {
   background: var(--accent);
   border-color: var(--accent);
+}
+
+.button:active {
+  background: #8f2919;
+  border-color: #8f2919;
 }
 
 .text-link {
@@ -246,7 +254,8 @@ textarea {
   border-bottom: 1px solid var(--rule);
 }
 
-.text-link:hover {
+.text-link:hover,
+.text-link:focus-visible {
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
@@ -325,10 +334,18 @@ textarea {
 }
 
 .site-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
   font-weight: 500;
+  box-shadow: inset 0 -1px 0 transparent;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--accent);
+  box-shadow: inset 0 -1px 0 var(--accent);
 }
 
 .nav-toggle {
@@ -341,6 +358,13 @@ textarea {
   background: transparent;
   color: var(--ink);
   cursor: pointer;
+  transition: color var(--ease), background-color var(--ease), border-color var(--ease);
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+  color: var(--paper);
+  background: var(--ink);
 }
 
 .nav-toggle-bars,
@@ -371,10 +395,12 @@ textarea {
   top: 5px;
 }
 
-.site-nav a:hover,
 .site-footer a:hover,
+.site-footer a:focus-visible,
 .project h3 a:hover,
-.brand:hover .brand-name {
+.project h3 a:focus-visible,
+.brand:hover .brand-name,
+.brand:focus-visible .brand-name {
   color: var(--accent);
 }
 
@@ -495,6 +521,7 @@ textarea {
   display: block;
   overflow: hidden;
   margin-bottom: 0.55rem;
+  transition: box-shadow var(--ease);
 }
 
 .project-thumb img {
@@ -508,8 +535,14 @@ textarea {
 .project:nth-child(5) .project-thumb img { animation-delay: 200ms; }
 .project:nth-child(6) .project-thumb img { animation-delay: 280ms; }
 
-.project-thumb:hover img {
-  transform: scale(1.03);
+.project-thumb:hover img,
+.project-thumb:focus-visible img {
+  transform: scale(1.04);
+}
+
+.project-thumb:hover,
+.project-thumb:focus-visible {
+  box-shadow: 0 14px 28px rgba(27, 25, 20, 0.12);
 }
 
 .project-notes {
@@ -616,8 +649,36 @@ textarea {
   min-height: 9rem;
 }
 
-.form-note {
+.form-banner,
+.form-note,
+.form-status,
+.field-error {
   font-size: 0.92rem;
+}
+
+.form-banner {
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.field-error {
+  color: #8f2919;
+  font-weight: 600;
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: #8f2919;
+}
+
+.form-status {
+  min-height: 1.4rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.js .project-notes {
+  display: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -629,8 +690,121 @@ textarea {
   color: var(--paper);
 }
 
-.site-footer a:hover {
+.site-footer a:hover,
+.site-footer a:focus-visible {
   color: #f0c2b8;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation tooltips
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 769px) {
+  .site-nav a[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 0.45rem);
+    left: 50%;
+    z-index: 12;
+    width: max-content;
+    max-width: 14rem;
+    padding: 0.35rem 0.55rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: normal;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity var(--ease);
+  }
+
+  .site-nav a[data-tooltip]:hover::after,
+  .site-nav a[data-tooltip]:focus-visible::after {
+    opacity: 1;
+  }
+
+  .site-nav li:first-child a[data-tooltip]::after {
+    left: 0;
+    transform: none;
+  }
+
+  .site-nav li:last-child a[data-tooltip]::after {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Project dialog
+   -------------------------------------------------------------------------- */
+
+body.dialog-open {
+  overflow: hidden;
+}
+
+.project-dialog {
+  width: min(calc(100% - 2rem), 58rem);
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.project-dialog::backdrop {
+  background: rgba(27, 25, 20, 0.62);
+}
+
+.dialog-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 1.5rem;
+  padding: 1.35rem;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: color var(--ease), background-color var(--ease);
+}
+
+.dialog-close:hover,
+.dialog-close:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.dialog-panel img {
+  width: 100%;
+  border: 1px solid var(--rule);
+  background: var(--paper-deep);
+}
+
+.dialog-copy {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding-top: 2.4rem;
+}
+
+.dialog-copy h3 {
+  margin: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -640,12 +814,10 @@ textarea {
 @keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(0.7rem);
   }
 
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
@@ -764,6 +936,10 @@ textarea {
 
   .form-row {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .dialog-panel {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -919,5 +1095,20 @@ textarea {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
+  }
+
+  .project-dialog {
+    width: calc(100% - 1.15rem);
+    max-height: calc(100% - 1.15rem);
+  }
+
+  .dialog-panel {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .dialog-copy {
+    padding-top: 0.25rem;
   }
 }
