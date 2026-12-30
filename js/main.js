@@ -43,6 +43,7 @@ function openProjectDialog(projectId, trigger) {
 
   dialogImage.src = image.getAttribute("src");
   dialogImage.alt = image.getAttribute("alt") || "";
+  dialogImage.hidden = false;
   dialogCategory.textContent = category.textContent;
   dialogTitle.textContent = title.textContent;
   dialogDescription.textContent = summary.textContent;
@@ -99,6 +100,9 @@ if (projectDialog && dialogClose) {
 
   projectDialog.addEventListener("close", () => {
     document.body.classList.remove("dialog-open");
+    dialogImage.hidden = true;
+    dialogImage.removeAttribute("src");
+    dialogImage.alt = "";
     if (lastProjectTrigger) {
       lastProjectTrigger.focus();
     }

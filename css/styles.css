@@ -54,7 +54,6 @@
   --cream: #faf6ef;
   --rule: #d2c8b6;
   --accent: #b4331f;
-  --focus: #1b1914;
   --header-height: 5.25rem;
   --shell: 72rem;
   --gutter: 2.5rem;
@@ -191,7 +190,6 @@ textarea {
 .project p,
 .project-note p,
 .contact-aside,
-.form-note,
 .form-banner,
 .dialog-copy p {
   color: var(--ink-soft);
@@ -650,7 +648,6 @@ textarea {
 }
 
 .form-banner,
-.form-note,
 .form-status,
 .field-error {
   font-size: 0.92rem;
