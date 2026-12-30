@@ -47,7 +47,7 @@ Add interactivity and finishing details:
 
 ## Current status
 
-Activity 1 is complete. The site now includes the foundational desktop portfolio: header and navigation, hero, About Me, six projects with detail links, contact form, footer, local imagery and the supporting visual system. Responsive refinements and later interaction work remain for Activities 2 and 3.
+Activity 2 is complete. The site keeps the Activity 1 visual identity and now adapts the layout for mobile, tablet and desktop screens, including a mobile menu, responsive portfolio grid and a stacked contact form. Later interaction work remains for Activity 3.
 
 ## Technologies
 
@@ -68,7 +68,9 @@ AlexStylesPortfolio/
 │   ├── fonts/
 │   └── images/
 ├── docs/
-│   └── activity-1.md
+│   ├── activity-1.md
+│   ├── activity-2.md
+│   └── screenshots/
 ├── README.md
 └── .gitignore
 ```
@@ -90,3 +92,4 @@ You can also open `index.html` directly. A local server is recommended because i
 ## Documentation
 
 - [docs/activity-1.md](docs/activity-1.md) records the Activity 1 structure, typography, colour, layout, motion and optimisation decisions.
+- [docs/activity-2.md](docs/activity-2.md) records the Activity 2 media queries, responsive layout changes and viewport test results.

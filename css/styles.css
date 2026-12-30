@@ -77,6 +77,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -86,6 +87,7 @@ body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.65;
+  overflow-x: clip;
 }
 
 img {
@@ -323,7 +325,50 @@ textarea {
 }
 
 .site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   font-weight: 500;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  display: block;
+  width: 1.1rem;
+  height: 2px;
+  background: currentColor;
+}
+
+.nav-toggle-bars {
+  position: relative;
+}
+
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle-bars::before {
+  top: -5px;
+}
+
+.nav-toggle-bars::after {
+  top: 5px;
 }
 
 .site-nav a:hover,
@@ -527,9 +572,15 @@ textarea {
 }
 
 .contact-form,
-.field {
+.field,
+.form-row {
   display: grid;
   gap: 0.45rem;
+}
+
+.form-row {
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
 }
 
 .contact-form {
@@ -546,6 +597,7 @@ textarea {
 .field input,
 .field textarea {
   width: 100%;
+  min-height: 2.75rem;
   padding: 0.75rem 0.85rem;
   border: 1px solid var(--rule);
   background: var(--paper);
@@ -607,5 +659,265 @@ textarea {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Desktop screens: min-width 1025px
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 1025px) {
+  :root {
+    --gutter: 2.5rem;
+    --section-space: 6.5rem;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-grid,
+  .about-grid,
+  .contact-grid,
+  .project-note {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .project-note {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet devices: 769px to 1024px
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  :root {
+    --gutter: 1.75rem;
+    --section-space: 4.75rem;
+    --header-height: 4.75rem;
+  }
+
+  body {
+    font-size: 1.025rem;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 5vw, 3.4rem);
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 3.6vw, 2.35rem);
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+
+  .hero {
+    padding-block: 3.25rem 3.75rem;
+  }
+
+  .hero-copy,
+  .hero-support,
+  .section-intro,
+  .section-intro-wide {
+    max-width: none;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .contact-grid,
+  .project-note,
+  .about-panels {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.35rem;
+  }
+
+  .site-nav ul {
+    gap: 1.15rem;
+  }
+
+  .project-notes {
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    gap: 2.75rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile devices: max-width 768px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 1.15rem;
+    --section-space: 3.5rem;
+    --header-height: 4.5rem;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  body.nav-open {
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 7.6vw, 2.45rem);
+  }
+
+  h2 {
+    font-size: clamp(1.7rem, 7vw, 2.1rem);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-block: 0.65rem;
+  }
+
+  .brand-role {
+    display: none;
+  }
+
+  .js .nav-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .site-nav ul {
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+
+  .js .site-nav {
+    display: none;
+    width: 100%;
+    padding: 0.35rem 0 0.85rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .js .site-nav.is-open {
+    display: block;
+  }
+
+  .js .site-nav ul {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .js .site-nav a {
+    width: 100%;
+    min-height: 2.85rem;
+  }
+
+  .hero {
+    padding-block: 2.25rem 2.75rem;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .about-panels,
+  .contact-grid,
+  .project-note,
+  .form-row,
+  .skill-list,
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .contact-grid,
+  .project-note,
+  .about-panels {
+    gap: 1.5rem;
+  }
+
+  .hero-copy,
+  .hero-support,
+  .section-intro,
+  .section-intro-wide {
+    max-width: none;
+  }
+
+  .hero-grid {
+    margin-top: 1.5rem;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .section-intro-wide {
+    margin-bottom: 2rem;
+  }
+
+  .project-notes {
+    margin-top: 2.75rem;
+    padding-top: 2rem;
+    gap: 2.25rem;
+  }
+
+  .meta-list div {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .contact-form {
+    padding: 1.15rem;
+  }
+
+  .contact-form .button {
+    width: 100%;
+    min-height: 3rem;
+  }
+
+  .footer-inner {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    padding-block: 1.35rem;
+  }
+
+  .site-footer ul {
+    flex-wrap: wrap;
+    gap: 0.75rem 1.15rem;
+  }
+
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 }
